@@ -3,6 +3,7 @@ import Link from 'next/link';
 import InfectiousRange from '@/components/InfectiousRange';
 import EmergencyPanels from '@/components/EmergencyPanels';
 import InstitutionalStrip from '@/components/InstitutionalStrip';
+import AccessMission from '@/components/AccessMission';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const metadata = {
@@ -74,10 +75,10 @@ export default function Home() {
           <div className="relative z-10">
             <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-cyandark sm:text-xs">Precision Life Sciences · Peshawar, Pakistan</p>
             <h1 id="home-heading" className="max-w-2xl text-[clamp(2.25rem,4.8vw,4rem)] font-bold leading-[1.12] tracking-[-0.045em] text-navy">
-              Molecular research.<br /><span className="text-cyandark">Local expertise.</span>
+              Better access to testing.<br /><span className="text-cyandark">Built together.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
-              Explore the Mugen-Plex™ PCR portfolio, DNA and RNA extraction kits, and molecular laboratory services for your research.
+              We work with laboratories to make testing more accessible, through molecular research, locally developed assays and a vision for point-of-care solutions.
             </p>
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
               <Link href="/services#infectious" className="inline-flex min-h-12 items-center justify-center gap-7 rounded-lg bg-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-navylight">
@@ -125,6 +126,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <AccessMission />
 
       <InfectiousRange />
 
