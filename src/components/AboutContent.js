@@ -33,6 +33,25 @@ export default function AboutContent() {
         </div>
       </section>
 
+      <section id="our-mission" aria-labelledby="mission-heading" className="bg-[#eef7f9] px-4 py-16 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-14">
+            <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-cyandark">Our vision</p><h2 id="mission-heading" className="mt-4 text-3xl font-extrabold leading-tight text-navy md:text-4xl">A future where no one goes without a laboratory test they need.</h2></div>
+            <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-cyandark">Our mission</p><p className="mt-4 text-lg leading-relaxed text-slate-700">To make reliable laboratory testing easier to access, easier to understand and more comfortable. We work towards lower-cost tests for laboratories and explore point-of-care solutions that can bring testing closer to people.</p><p className="mt-4 text-sm leading-relaxed text-slate-600">We believe in gentler sample collection where suitable. Sample types depend on the specific test and must be supported by its validation and instructions.</p></div>
+          </div>
+          <h3 className="mt-12 text-2xl font-bold text-navy">The values that guide us</h3>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ['Access for everyone', 'Work to reduce barriers of cost, distance and difficulty obtaining a sample.'],
+              ['Comfort and dignity', 'Respect people’s concerns and pursue gentler suitable collection options.'],
+              ['Quality you can rely on', 'Build quality into each stage and support sample choices with validation.'],
+              ['Clarity and honesty', 'Explain test purpose, sample requirements and limitations clearly.'],
+              ['Privacy and respect', 'Treat samples, information and conversations with care.'],
+            ].map(([title, text], i) => <article key={title} className="rounded-2xl border border-[#d5e7ed] bg-white p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none"><span aria-hidden="true" className="text-sm font-bold text-cyandark">0{i + 1}</span><h4 className="mt-4 text-lg font-bold text-navy">{title}</h4><p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
       <section className="px-4 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
