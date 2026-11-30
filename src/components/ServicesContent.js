@@ -1,4 +1,5 @@
 'use client';
+import { recordEvent } from '@/lib/analytics';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -322,6 +323,11 @@ export default function ServicesContent() {
       || JANZY_CLINICAL_AREAS[activeClinicalArea].matches(service);
     return matchesSearch && matchesJanzyCategory && matchesClinicalArea;
   });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => recordEvent('catalog_filtered', { tab: activeJourney, has_results: visibleItems.length > 0 }), 700);
+    return () => window.clearTimeout(timer);
+  }, [activeJourney, activeJanzyCategory, activeClinicalArea, query, visibleItems.length]);
 
   const scrollToResults = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('catalogue-results')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })));
