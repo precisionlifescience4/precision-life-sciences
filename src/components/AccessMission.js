@@ -2,13 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 // Photos are licensed under the Pexels license; attribution is not required.
-// Source pages: pexels.com/photo/a-doctor-talking-to-a-patient-while-holding-a-tablet-4266936/,
-// pexels.com/photo/unrecognizable-chemist-taking-liquid-with-pipette-from-test-tube-in-modern-laboratory-3825578/,
-// pexels.com/photo/photo-of-scientist-doing-a-test-on-laboratory-3825413/.
+// Source pages: pexels.com/photo/doctor-and-patient-sitting-in-an-examination-room-8460083/,
+// pexels.com/photo/woman-taking-vial-in-laboratory-8533099/,
+// pexels.com/photo/women-doing-research-8515125/.
 const facts = [
-  { value: '47%', image: 'https://images.pexels.com/photos/4266936/pexels-photo-4266936.jpeg?auto=compress&dpr=1&h=750&w=1260', label: 'The global diagnostic gap', text: 'An estimated 47% of people worldwide have little or no access to safe, affordable, quality-assured diagnostic services.', source: 'WHO · Global Diagnostics Coalition', href: 'https://www.who.int/initiatives/global-diagnostics-coalition' },
-  { value: '8.8m', image: 'https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg?auto=compress&dpr=1&h=750&w=1260', label: 'Hepatitis C in Pakistan', text: 'WHO estimated 8.8 million people in Pakistan were living with chronic hepatitis C in 2022.', source: 'WHO · Global hepatitis report 2024', href: 'https://iris.who.int/bitstream/handle/10665/376461/9789240091672-eng.pdf?sequence=1' },
-  { value: '59%', image: 'https://images.pexels.com/photos/3825413/pexels-photo-3825413.jpeg?auto=compress&dpr=1&h=750&w=1260', label: 'Rapid testing for TB', text: 'Of people newly diagnosed with TB globally in 2025, 59% were initially tested with a rapid test.', source: 'WHO · Global tuberculosis report 2026', href: 'https://cdn.who.int/media/docs/default-source/hq-tuberculosis/top-findings-and-messages_english.pdf' },
+  { value: '47%', image: 'https://images.pexels.com/photos/8460083/pexels-photo-8460083.jpeg?auto=compress&dpr=1&h=750&w=1260', label: 'The global diagnostic gap', text: 'An estimated 47% of people worldwide have little or no access to safe, affordable, quality-assured diagnostic services.', source: 'WHO · Global Diagnostics Coalition', href: 'https://www.who.int/initiatives/global-diagnostics-coalition' },
+  { value: '8.8m', image: 'https://images.pexels.com/photos/8533099/pexels-photo-8533099.jpeg?auto=compress&dpr=1&h=750&w=1260', label: 'Hepatitis C in Pakistan', text: 'WHO estimated 8.8 million people in Pakistan were living with chronic hepatitis C in 2022.', source: 'WHO · Global hepatitis report 2024', href: 'https://iris.who.int/bitstream/handle/10665/376461/9789240091672-eng.pdf?sequence=1' },
+  { value: '59%', image: 'https://images.pexels.com/photos/8515125/pexels-photo-8515125.jpeg?auto=compress&dpr=1&h=750&w=1260', label: 'Rapid testing for TB', text: 'Of people newly diagnosed with TB globally in 2025, 59% were initially tested with a rapid test.', source: 'WHO · Global tuberculosis report 2026', href: 'https://cdn.who.int/media/docs/default-source/hq-tuberculosis/top-findings-and-messages_english.pdf' },
 ];
 
 export default function AccessMission() {
