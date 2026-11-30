@@ -60,6 +60,7 @@ function Navigation({ pathname }) {
         </Link>
 
         <nav className="hidden items-center gap-4 text-[13px] font-semibold lg:flex xl:gap-6 xl:text-sm" aria-label="Primary navigation">
+          <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className={`whitespace-nowrap border-b-2 py-3 transition-colors ${pathname === '/' ? 'border-cyandark text-navy' : 'border-transparent text-slate-600 hover:border-cyan hover:text-navy'}`}>Home</Link>
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
