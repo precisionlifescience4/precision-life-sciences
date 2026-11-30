@@ -324,7 +324,9 @@ export default function ServicesContent() {
     return matchesSearch && matchesJanzyCategory && matchesClinicalArea;
   });
 
+  const hasMountedCatalogue = useRef(false);
   useEffect(() => {
+    if (!hasMountedCatalogue.current) { hasMountedCatalogue.current = true; return undefined; }
     const timer = window.setTimeout(() => recordEvent('catalog_filtered', { tab: activeJourney, has_results: visibleItems.length > 0 }), 700);
     return () => window.clearTimeout(timer);
   }, [activeJourney, activeJanzyCategory, activeClinicalArea, query, visibleItems.length]);
