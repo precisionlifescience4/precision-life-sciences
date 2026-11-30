@@ -23,7 +23,7 @@ function AssayCarton({ assay }) {
           </div>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 first-letter:uppercase">{assay.organism}</p>
           <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-5 text-xs text-slate-500">
-            <span>24 / 48 / 96 tests</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-300" /><span>Research use only</span>
+            <span>48 / 96 tests for supported assays</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-300" /><span>Research use only</span>
           </div>
           <span className="mt-4 text-sm font-semibold text-cyandark group-hover:text-navy">View assay details</span>
         </div>
