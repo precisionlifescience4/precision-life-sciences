@@ -71,7 +71,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
       <section aria-labelledby="home-heading" className="relative overflow-hidden border-b border-navy/10 bg-[#F4F8FA] px-5 py-12 sm:px-6 md:py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12">
+        <Image src="https://images.unsplash.com/photo-1748261348346-9ef0f83b9ab3?auto=format&fit=crop&w=1800&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none object-cover opacity-[0.12]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12">
           <div className="relative z-10">
             <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-cyandark sm:text-xs">Precision Life Sciences · Peshawar, Pakistan</p>
             <h1 id="home-heading" className="max-w-2xl text-[clamp(2.25rem,4.8vw,4rem)] font-bold leading-[1.12] tracking-[-0.045em] text-navy">
@@ -144,7 +145,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="research-workflow-heading" className="bg-white px-5 py-14 sm:px-6 md:py-20">
+      <section aria-labelledby="research-workflow-heading" className="relative isolate overflow-hidden bg-white px-5 py-14 sm:px-6 md:py-20">
+        <Image src="https://images.pexels.com/photos/954583/pexels-photo-954583.jpeg?auto=compress&fit=crop&w=1600&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none -z-10 object-cover opacity-[0.12]" />
         <div className="mx-auto grid max-w-6xl gap-9 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyandark">Molecular laboratory services</p>
@@ -171,7 +173,8 @@ export default function Home() {
       <EmergencyPanels />
 
       <section aria-labelledby="myeloid-pipeline-heading" className="bg-graybg px-5 py-12 sm:px-6 md:py-16">
-        <div className="memory-cue mx-auto grid max-w-6xl gap-7 rounded-xl bg-navy p-7 text-white sm:p-10 md:grid-cols-[1.2fr_0.8fr] md:items-center" style={{ '--memory-index': 1 }}>
+        <div className="memory-cue relative isolate mx-auto grid max-w-6xl gap-7 overflow-hidden rounded-xl bg-navy p-7 text-white sm:p-10 md:grid-cols-[1.2fr_0.8fr] md:items-center" style={{ '--memory-index': 1 }}>
+          <Image src="https://images.pexels.com/photos/8443069/pexels-photo-8443069.jpeg?auto=compress&fit=crop&w=1600&q=80" alt="" fill unoptimized aria-hidden="true" sizes="(min-width: 1280px) 1152px, 100vw" className="pointer-events-none -z-10 object-cover opacity-20" />
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Mugen-Plex Myeloid · In development</p>
             <h2 id="myeloid-pipeline-heading" className="mt-3 text-2xl font-bold md:text-3xl">Follow the research pipeline.</h2>
