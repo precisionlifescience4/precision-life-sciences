@@ -11,7 +11,7 @@ const FAQS = [
   {
     id: 'format',
     question: 'What format does each kit use?',
-    answer: 'The current portfolio is presented in consistent 24-, 48-, and 96-test formats. Request the relevant product information for the assay-specific contents and workflow.',
+    answer: 'The current portfolio is presented in consistent 48- and 96-test formats for supported assays. Request the relevant product information for the assay-specific contents and workflow.',
   },
   {
     id: 'storage',
@@ -21,7 +21,7 @@ const FAQS = [
   {
     id: 'specimens',
     question: 'Which specimen types are specified?',
-    answer: 'Plasma is specified for HBV, HCV, HIV, Dengue/Chikungunya and CCHF. A nasopharyngeal swab is specified for Influenza A & B.',
+    answer: 'Serum is listed for HBV, HCV, HIV and Dengue/Chikungunya, and throat swab for Influenza A & B. Confirm CCHF specimen requirements with PLS. Assay specimen listings do not confirm service acceptance.',
   },
   {
     id: 'commercial-services',
