@@ -1,4 +1,5 @@
 'use client';
+import { recordEvent } from '@/lib/analytics';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -25,6 +26,7 @@ export default function SampleRequestForm() {
   const [fieldErrors, setFieldErrors] = useState({});
   const feedbackRef = useRef(null);
   const submitting = useRef(false);
+  const hasStarted = useRef(false);
 
   useEffect(() => {
     if (status === 'sent' || status === 'error') feedbackRef.current?.focus();
@@ -94,6 +96,7 @@ export default function SampleRequestForm() {
             : failureMessage;
         throw new Error(failureMessage);
       }
+      recordEvent('sample_form_submitted', { assay: form.assay, kit_format: form.format });
       setStatus('sent');
     } catch {
       setError(failureMessage);
@@ -118,7 +121,7 @@ export default function SampleRequestForm() {
   }
 
   return (
-    <form onSubmit={submit} aria-label="Sample kit evaluation enquiry" aria-busy={status === 'sending'} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_16px_48px_rgba(0,32,91,0.04)] sm:p-9">
+    <form onFocus={() => { if (!hasStarted.current) { hasStarted.current = true; recordEvent('sample_form_started', { assay: form.assay || 'help-me-choose', kit_format: form.format }); } }} onSubmit={submit} aria-label="Sample kit evaluation enquiry" aria-busy={status === 'sending'} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_16px_48px_rgba(0,32,91,0.04)] sm:p-9">
       <h2 className="text-2xl font-bold text-navy">Request a sample kit</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">Register your interest in a future evaluation. Fields marked * are required.</p>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={(event) => set('website', event.target.value)} className="hidden" />
