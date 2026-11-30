@@ -1,3 +1,4 @@
+import SdsLink from '@/components/SdsLink';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -173,21 +174,22 @@ export default function Resources() {
                 <h3 className="mt-2 text-xl font-extrabold text-navy">{sheet.assay}</h3>
                 <p className="mt-2 text-sm text-gray-500">{sheet.status}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <a
+                  <SdsLink
+                    assay={sheet.assay}
                     href={sheet.href}
-                    target="_blank"
-                    rel="noreferrer"
+                    mode="view"
                     className="rounded-full bg-navy px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-navylight"
                   >
                     View PDF
-                  </a>
-                  <a
+                  </SdsLink>
+                  <SdsLink
+                    assay={sheet.assay}
                     href={sheet.href}
-                    download
+                    mode="download"
                     className="rounded-full border border-navy/25 px-4 py-2 text-xs font-bold uppercase tracking-wide text-navy transition-colors hover:border-navy"
                   >
                     Download
-                  </a>
+                  </SdsLink>
                 </div>
               </article>
             ))}
