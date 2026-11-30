@@ -1,4 +1,5 @@
 'use client';
+import { recordEvent } from '@/lib/analytics';
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
@@ -77,7 +78,7 @@ function GuidedFinder({ step, onChoose, onStartOver, onComplete }) {
       </div>
       <div className="mt-4 space-y-2">
         {current.choices.map(choice => choice.href ? (
-          <Link key={choice.label} href={choice.href} onClick={onComplete} className="block rounded-lg border border-navy/15 bg-white px-3 py-3 text-left transition-colors hover:border-cyandark hover:bg-cyan/5">
+          <Link key={choice.label} href={choice.href} onClick={() => onComplete(choice.href)} className="block rounded-lg border border-navy/15 bg-white px-3 py-3 text-left transition-colors hover:border-cyandark hover:bg-cyan/5">
             <span className="block text-sm font-bold text-navy">{choice.label}</span>
             {choice.detail && <span className="mt-1 block text-xs leading-relaxed text-slate-600">{choice.detail}</span>}
             <span className="mt-2 block text-xs font-semibold text-cyandark">{choice.action}</span>
@@ -118,8 +119,8 @@ export default function ChatAssistant() {
     if (!open) return;
     const controller = new AbortController();
     fetch('/api/chat', { signal: controller.signal }).then(r => r.ok ? r.json() : null)
-      .then(data => setAvailability(data?.available ? 'available' : 'unavailable'))
-      .catch(e => { if (e.name !== 'AbortError') setAvailability('unavailable'); });
+      .then(data => { const available = Boolean(data?.available); setAvailability(available ? 'available' : 'unavailable'); if (!available) recordEvent('assistant_interaction', { action: 'unavailable' }); })
+      .catch(e => { if (e.name !== 'AbortError') { setAvailability('unavailable'); recordEvent('assistant_interaction', { action: 'unavailable' }); } });
     return () => controller.abort();
   }, [open]);
 
@@ -208,7 +209,7 @@ export default function ChatAssistant() {
         </div>
         <div ref={log} role="log" aria-label="Conversation with DiaNA" aria-live="polite" aria-relevant="additions text" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">
           <p id="pls-assistant-description" className="text-sm leading-relaxed text-slate-600">Start with a few clear choices to find the right PLS product or service. You can also ask DiaNA a question below.</p>
-          <GuidedFinder step={guideStep} onChoose={setGuideStep} onStartOver={() => setGuideStep('start')} onComplete={close} />
+          <GuidedFinder step={guideStep} onChoose={(step) => { recordEvent('assistant_interaction', { action: 'chip_click', target_route: step }); setGuideStep(step); }} onStartOver={() => setGuideStep('start')} onComplete={(href) => { recordEvent('assistant_interaction', { action: 'link_click', target_route: href }); close(); }} />
           {availability === 'checking' && <p role="status" className="mt-4 text-sm text-slate-500">Checking assistant availability...</p>}
           {availability === 'unavailable' && <div role="status" className="mt-4 rounded-lg border border-slate-200 bg-graybg p-4 text-sm leading-relaxed text-slate-600">AI chat is currently unavailable. You can use the links below or contact the PLS team for help.</div>}
           <div className="mt-5 space-y-4">
