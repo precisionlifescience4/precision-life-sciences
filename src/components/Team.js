@@ -53,7 +53,7 @@ export default function Team({ excludeName = '' }) {
   return (
     <section className="mt-16 pt-10 border-t border-gray-100">
       <h2 className="text-2xl font-bold text-navy mb-2 text-center">Our Team</h2>
-      <p className="text-gray-500 text-center mb-10 text-sm">Leadership and research professionals supporting Precision Life Sciences</p>
+      <p className="text-gray-500 text-center mb-10 text-sm">Leadership and research professionals supporting Precision Life Sciences, alongside the wider KMU PHRL/IPDM research and quality assurance team.</p>
 
       <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
         {others.map((member, i) => (

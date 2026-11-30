@@ -75,8 +75,8 @@ export const SAMPLE_TRANSPORT_MATERIALS = [
     guidance: 'Confirm the product identity, expected size, cleanup status, buffer and required aliquots. For sequencing, also agree primer requirements. Use the approved preparation and transport conditions.',
   },
   {
-    material: 'Plasma or nasopharyngeal swabs',
-    guidance: 'These specimen types appear in the assay portfolio. Confirm acceptance, collection tube or swab medium and assay-specific handling before collection or dispatch; product-kit storage instructions do not apply to specimens.',
+    material: 'Serum or throat swabs',
+    guidance: 'These specimen types appear in the assay portfolio for specified assays; confirm CCHF requirements separately. Confirm acceptance, collection tube or swab medium and assay-specific handling before collection or dispatch; product-kit storage instructions do not apply to specimens.',
   },
 ];
 
