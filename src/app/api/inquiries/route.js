@@ -37,7 +37,7 @@ export async function POST(request) {
   if (isSampleRequest) {
     const sample = body.sample_request && typeof body.sample_request === 'object' && !Array.isArray(body.sample_request) ? body.sample_request : {};
     const assay = INFECTIOUS_ASSAYS.find((item) => item.slug === sample.assay);
-    const formats = { advise: 'Please advise', '24': '24 tests', '48': '48 tests', '96': '96 tests' };
+    const formats = { advise: 'Please advise', '48': '48 tests', '96': '96 tests' };
     const fields = {};
     if (!assay && sample.assay !== 'help-me-choose') fields.assay = 'Choose one of the listed assays or select “Help me choose”.';
     if (typeof sample.format !== 'string' || !Object.hasOwn(formats, sample.format)) fields.format = 'Choose one of the listed kit formats.';
