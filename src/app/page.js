@@ -132,7 +132,8 @@ export default function Home() {
 
       <InfectiousRange />
 
-      <section aria-labelledby="prep-home-title" className="bg-[#eef7fb] px-5 py-14 sm:px-6 md:py-20">
+      <section aria-labelledby="prep-home-title" className="relative isolate overflow-hidden bg-[#eef7fb] px-5 py-14 sm:px-6 md:py-20">
+        <Image src="https://images.pexels.com/photos/4299424/pexels-photo-4299424.jpeg?auto=compress&fit=crop&w=1600&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none -z-10 object-cover opacity-[0.14]" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyandark">Mugen-Prep · In development</p>
