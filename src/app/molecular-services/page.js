@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { LAB_SERVICES, SERVICE_PACKAGES } from '@/lib/labServices';
@@ -55,7 +56,8 @@ export default function MolecularServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
 
-      <section className="bg-navy px-4 py-14 text-white md:py-20">
+      <section className="relative isolate overflow-hidden bg-navy px-4 py-14 text-white md:py-20">
+        <Image src="https://images.pexels.com/photos/8515125/pexels-photo-8515125.jpeg?auto=compress&fit=crop&w=1600&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none -z-10 object-cover opacity-20" />
         <div className="mx-auto max-w-5xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan">Commercial research services · Peshawar</p>
           <h1 className="mx-auto mt-3 max-w-4xl text-4xl font-extrabold tracking-tight md:text-5xl">
