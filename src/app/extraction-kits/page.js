@@ -18,7 +18,7 @@ export default function ExtractionKitsPage() {
   return (
     <main id="main-content">
       <section className="relative isolate overflow-hidden border-b border-slate-100 bg-graybg px-4 py-14 md:py-20">
-        <Image src="https://images.pexels.com/photos/4299424/pexels-photo-4299424.jpeg?auto=compress&fit=crop&w=1600&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none -z-10 object-cover opacity-[0.16]" />
+        <Image src="https://images.pexels.com/photos/8532834/pexels-photo-8532834.jpeg?auto=compress&fit=crop&w=1600&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none -z-10 object-cover opacity-[0.16]" />
         <div className="mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-500">
             <Link href="/" className="hover:text-navy">Home</Link>
