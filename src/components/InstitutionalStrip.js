@@ -50,11 +50,11 @@ const MARKS = [
   {
     role: 'Incorporated with',
     name: `SECP · CUIN ${SECP_CUIN}`,
-    image: '/images/partners/secp-registered.svg',
-    alt: 'SECP incorporation credential',
-    width: 280,
-    height: 112,
-    presentation: 'credential',
+    image: '/images/partners/secp-registrar-seal.svg',
+    alt: 'SECP Registrar of Companies seal',
+    width: 307,
+    height: 307,
+    presentation: 'emblem',
     href: INCORPORATION_CERTIFICATE_URL,
   },
 ];

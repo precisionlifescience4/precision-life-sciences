@@ -133,17 +133,21 @@ export default function ChatAssistant() {
 
   useEffect(() => {
     dialog.current?.close();
-    // Introduce DiaNA on the homepage and portfolio without blocking the page behind it.
-    // These are the two places where visitors most often need help finding their next step.
-    if ((pathname === '/' || pathname === '/services') && !hasIntroducedDiaNA.current && !window.matchMedia('(max-width: 640px)').matches) {
+    if (pathname.startsWith('/admin') || hasIntroducedDiaNA.current) return undefined;
+    let seen = false;
+    try { seen = sessionStorage.getItem('pls-diana-introduced') === '1'; } catch {}
+    if (seen) {
       hasIntroducedDiaNA.current = true;
-      const timer = window.setTimeout(() => {
-        dialog.current?.show();
-        setOpen(true);
-      }, 450);
-      return () => window.clearTimeout(timer);
+      return undefined;
     }
-    return undefined;
+    const timer = window.setTimeout(() => {
+      if (!dialog.current) return;
+      hasIntroducedDiaNA.current = true;
+      try { sessionStorage.setItem('pls-diana-introduced', '1'); } catch {}
+      dialog.current.show();
+      setOpen(true);
+    }, 450);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   function close() { dialog.current?.close(); }
