@@ -6,7 +6,7 @@ import Link from 'next/link';
 const facts = [
   { value: '47%', image: 'https://images.unsplash.com/photo-1748261348346-9ef0f83b9ab3?auto=format&fit=crop&w=1200&q=80', label: 'The global diagnostic gap', text: 'An estimated 47% of people worldwide have little or no access to safe, affordable, quality-assured diagnostic services.', source: 'WHO · Global Diagnostics Coalition', href: 'https://www.who.int/initiatives/global-diagnostics-coalition' },
   { value: '8.8m', image: 'https://images.pexels.com/photos/3912481/pexels-photo-3912481.jpeg?auto=compress&fit=crop&w=1200&q=80', label: 'Hepatitis C in Pakistan', text: 'WHO estimated 8.8 million people in Pakistan were living with chronic hepatitis C in 2022.', source: 'WHO · Global hepatitis report 2024', href: 'https://iris.who.int/bitstream/handle/10665/376461/9789240091672-eng.pdf?sequence=1' },
-  { value: '59%', image: 'https://images.unsplash.com/photo-1748261348346-9ef0f83b9ab3?auto=format&fit=crop&w=1200&q=80', label: 'Rapid testing for TB', text: 'Of people newly diagnosed with TB globally in 2025, 59% were initially tested with a rapid test.', source: 'WHO · Global tuberculosis report 2026', href: 'https://cdn.who.int/media/docs/default-source/hq-tuberculosis/top-findings-and-messages_english.pdf' },
+  { value: '59%', image: 'https://images.pexels.com/photos/4033020/pexels-photo-4033020.jpeg?auto=compress&fit=crop&w=1200&q=80', label: 'Rapid testing for TB', text: 'Of people newly diagnosed with TB globally in 2025, 59% were initially tested with a rapid test.', source: 'WHO · Global tuberculosis report 2026', href: 'https://cdn.who.int/media/docs/default-source/hq-tuberculosis/top-findings-and-messages_english.pdf' },
 ];
 
 export default function AccessMission() {
