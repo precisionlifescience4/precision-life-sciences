@@ -32,7 +32,7 @@ export default function CeoSection({ content = {} }) {
     name: content.ceo_name || DEFAULT_CEO.name,
     title: content.ceo_title || DEFAULT_CEO.title,
     credentials: content.ceo_credentials ?? DEFAULT_CEO.credentials,
-    photo: content.ceo_photo || '',
+    photo: content.ceo_photo || '/images/team/yasar-research.svg',
     bio: content.ceo_bio || DEFAULT_CEO.bio,
     message: content.ceo_message || DEFAULT_CEO.message,
   };

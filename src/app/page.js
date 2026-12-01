@@ -109,7 +109,7 @@ export default function Home() {
               </div>
             </div>
             <figcaption className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
-              <div><p className="text-sm font-semibold text-navy">One family. Six infectious disease assays.</p><p className="mt-1 text-xs text-slate-500">24-, 48-, and 96-test RUO formats</p></div>
+              <div><p className="text-sm font-semibold text-navy">One family. Six infectious disease assays.</p><p className="mt-1 text-xs text-slate-500">48- and 96-test RUO formats for supported assays</p></div>
               <Link href="/assays/hcv" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-cyandark hover:text-navy">View HCV <span aria-hidden="true">↗</span></Link>
             </figcaption>
           </figure>

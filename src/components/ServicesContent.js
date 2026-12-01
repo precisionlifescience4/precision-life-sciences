@@ -1,4 +1,5 @@
 'use client';
+import { recordEvent } from '@/lib/analytics';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,60 +13,60 @@ const FALLBACK_SERVICES = [
     id: 'hbv',
     slug: 'hbv',
     name: 'Mugen-Plex HBV Real-Time PCR Assay',
-    description: 'Available in 24-, 48-, and 96-test RUO kit formats for hepatitis B virus research workflows.',
-    sample_type: 'Plasma',
+    description: 'Available in 48- and 96-test RUO kit formats for hepatitis B virus research workflows.',
+    sample_type: 'Serum',
     storage_condition: 'Room-temperature stable (unopened, dry)',
-    price: '24/48/96 Tests · RUO',
+    price: '48/96 Tests · RUO',
     color: 'hbv',
   },
   {
     id: 'hcv',
     slug: 'hcv',
     name: 'Mugen-Plex HCV Real-Time PCR Assay',
-    description: 'Available in 24-, 48-, and 96-test RUO kit formats for hepatitis C virus research workflows.',
-    sample_type: 'Plasma',
+    description: 'Available in 48- and 96-test RUO kit formats for hepatitis C virus research workflows.',
+    sample_type: 'Serum',
     storage_condition: 'Room-temperature stable (unopened, dry)',
-    price: '24/48/96 Tests · RUO',
+    price: '48/96 Tests · RUO',
     color: 'hcv',
   },
   {
     id: 'hiv',
     slug: 'hiv',
     name: 'Mugen-Plex HIV Real-Time PCR Assay',
-    description: 'Available in 24-, 48-, and 96-test RUO kit formats for human immunodeficiency virus research workflows.',
-    sample_type: 'Plasma',
+    description: 'Available in 48- and 96-test RUO kit formats for human immunodeficiency virus research workflows.',
+    sample_type: 'Serum',
     storage_condition: 'Room-temperature stable (unopened, dry)',
-    price: '24/48/96 Tests · RUO',
+    price: '48/96 Tests · RUO',
     color: 'hiv',
   },
   {
     id: 'dengue-chikungunya',
     slug: 'dengue / chikungunya',
     name: 'Mugen-Plex Dengue / Chikungunya Real-Time PCR Assay',
-    description: 'A combined RUO arbovirus assay available in 24-, 48-, and 96-test kit formats.',
-    sample_type: 'Plasma',
+    description: 'A combined RUO arbovirus assay available in 48- and 96-test kit formats.',
+    sample_type: 'Serum',
     storage_condition: 'Room-temperature stable (unopened, dry)',
-    price: '24/48/96 Tests · RUO',
+    price: '48/96 Tests · RUO',
     color: 'dengue',
   },
   {
     id: 'influenza',
     slug: 'influenza a & b',
     name: 'Mugen-Plex Influenza A & B Real-Time PCR Assay',
-    description: 'An RUO assay available in 24-, 48-, and 96-test kit formats for influenza A and B research workflows.',
-    sample_type: 'Nasopharyngeal swab',
+    description: 'An RUO assay available in 48- and 96-test kit formats for influenza A and B research workflows.',
+    sample_type: 'Throat swab',
     storage_condition: 'Room-temperature stable (unopened, dry)',
-    price: '24/48/96 Tests · RUO',
+    price: '48/96 Tests · RUO',
     color: 'flu',
   },
   {
     id: 'cchf',
     slug: 'cchf',
     name: 'Mugen-Plex CCHF Real-Time PCR Assay',
-    description: 'Available in 24-, 48-, and 96-test RUO kit formats for Crimean-Congo haemorrhagic fever virus research.',
-    sample_type: 'Plasma',
+    description: 'A research assay for Crimean-Congo haemorrhagic fever virus. Confirm format and specimen requirements with PLS.',
+    sample_type: 'Confirm with PLS',
     storage_condition: 'Confirm with PLS',
-    price: '24/48/96 Tests · RUO',
+    price: 'Format: confirm with PLS · RUO',
     color: 'cchf',
   },
   {
@@ -73,7 +74,7 @@ const FALLBACK_SERVICES = [
     slug: 'bcr-abl1',
     name: 'Mugen-Plex Myeloid BCR-ABL1',
     description: 'BCR-ABL1 fusion transcript assay concept for chronic myeloid leukaemia research.',
-    price: 'In development · 24/48/96 Tests · RUO',
+    price: 'In development · Format to be confirmed · RUO',
     color: 'dengue',
   },
   {
@@ -81,7 +82,7 @@ const FALLBACK_SERVICES = [
     slug: 'jak2',
     name: 'Mugen-Plex Myeloid JAK2',
     description: 'JAK2 mutation assay concept for myeloproliferative neoplasm research.',
-    price: 'In development · 24/48/96 Tests · RUO',
+    price: 'In development · Format to be confirmed · RUO',
     color: 'flu',
   },
   {
@@ -89,7 +90,7 @@ const FALLBACK_SERVICES = [
     slug: 'mpl',
     name: 'Mugen-Plex Myeloid MPL',
     description: 'MPL mutation assay concept for myeloproliferative neoplasm research.',
-    price: 'In development · 24/48/96 Tests · RUO',
+    price: 'In development · Format to be confirmed · RUO',
     color: 'hiv',
   },
   {
@@ -97,7 +98,7 @@ const FALLBACK_SERVICES = [
     slug: 'calr',
     name: 'Mugen-Plex Myeloid CALR',
     description: 'CALR mutation assay concept for myeloproliferative neoplasm research.',
-    price: 'In development · 24/48/96 Tests · RUO',
+    price: 'In development · Format to be confirmed · RUO',
     color: 'cchf',
   },
   {
@@ -105,7 +106,7 @@ const FALLBACK_SERVICES = [
     slug: 'pml-rara',
     name: 'Mugen-Plex Myeloid PML-RARA',
     description: 'PML-RARA fusion transcript assay concept for acute promyelocytic leukaemia research.',
-    price: 'In development · 24/48/96 Tests · RUO',
+    price: 'In development · Format to be confirmed · RUO',
     color: 'dengue',
   },
   {
@@ -113,7 +114,7 @@ const FALLBACK_SERVICES = [
     slug: 'mpn panel',
     name: 'Mugen-Plex Myeloid MPN Panel',
     description: 'JAK2, CALR and MPL assay panel concept for myeloproliferative neoplasm research.',
-    price: 'In development · 24/48/96 Tests · RUO',
+    price: 'In development · Format to be confirmed · RUO',
     color: 'flu',
   },
   {
@@ -322,6 +323,13 @@ export default function ServicesContent() {
       || JANZY_CLINICAL_AREAS[activeClinicalArea].matches(service);
     return matchesSearch && matchesJanzyCategory && matchesClinicalArea;
   });
+
+  const hasMountedCatalogue = useRef(false);
+  useEffect(() => {
+    if (!hasMountedCatalogue.current) { hasMountedCatalogue.current = true; return undefined; }
+    const timer = window.setTimeout(() => recordEvent('catalog_filtered', { tab: activeJourney, has_results: visibleItems.length > 0 }), 700);
+    return () => window.clearTimeout(timer);
+  }, [activeJourney, activeJanzyCategory, activeClinicalArea, query, visibleItems.length]);
 
   const scrollToResults = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('catalogue-results')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })));

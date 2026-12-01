@@ -1,4 +1,5 @@
 'use client';
+import { recordEvent } from '@/lib/analytics';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -37,6 +38,7 @@ export default function EnquiryForm() {
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error('Unable to submit enquiry');
+      recordEvent('contact_submitted', { enquiry_type: form.inquiry_type });
       setStatus('sent');
       setForm({ ...EMPTY_FORM });
     } catch {

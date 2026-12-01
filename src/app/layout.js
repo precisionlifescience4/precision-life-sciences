@@ -1,3 +1,4 @@
+import SiteMetrics from '@/components/SiteMetrics';
 import { Inter, Sora } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -127,6 +128,7 @@ export default async function RootLayout({ children }) {
         <Footer />
         <WhatsAppButton />
         <ChatAssistant />
+        <SiteMetrics />
       </body>
     </html>
   );
