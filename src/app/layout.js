@@ -1,5 +1,4 @@
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import SiteMetrics from '@/components/SiteMetrics';
 import { Inter, Sora } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -129,8 +128,7 @@ export default async function RootLayout({ children }) {
         <Footer />
         <WhatsAppButton />
         <ChatAssistant />
-        <Analytics />
-        <SpeedInsights />
+        <SiteMetrics />
       </body>
     </html>
   );
