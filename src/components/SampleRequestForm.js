@@ -142,7 +142,7 @@ export default function SampleRequestForm() {
         <div>
           <label htmlFor="sample-format" className={LABEL_CLASS}>Preferred kit format</label>
           <select {...inputProps('format')}>
-            <option value="advise">Please advise</option>
+            <option value="advise">Not sure / Confirm with PLS</option>
             <option value="48">48 tests</option>
             <option value="96">96 tests</option>
           </select>

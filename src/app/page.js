@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Image from 'next/image';
 import Link from 'next/link';
 import InfectiousRange from '@/components/InfectiousRange';
@@ -71,7 +73,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
       <section aria-labelledby="home-heading" className="relative overflow-hidden border-b border-navy/10 bg-[#F4F8FA] px-5 py-12 sm:px-6 md:py-16 lg:py-20">
-        <Image src="https://images.pexels.com/photos/3735786/pexels-photo-3735786.jpeg?auto=compress&fit=crop&w=1800&q=80" alt="" fill unoptimized aria-hidden="true" sizes="100vw" className="pointer-events-none object-cover opacity-[0.12]" />
+        {existsSync(join(process.cwd(), 'public/images/site/hero-lab.jpg')) && <Image src="/images/site/hero-lab.jpg" alt="Laboratory research bench" fill sizes="100vw" className="pointer-events-none object-cover opacity-[0.12]" />}
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-12">
           <div className="relative z-10">
             <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-cyandark sm:text-xs">Precision Life Sciences · Peshawar, Pakistan</p>
