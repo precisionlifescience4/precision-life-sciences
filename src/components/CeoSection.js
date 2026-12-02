@@ -32,7 +32,7 @@ export default function CeoSection({ content = {} }) {
     name: content.ceo_name || DEFAULT_CEO.name,
     title: content.ceo_title || DEFAULT_CEO.title,
     credentials: content.ceo_credentials ?? DEFAULT_CEO.credentials,
-    photo: content.ceo_photo || '/images/team/yasar-research.svg',
+    photo: content.ceo_photo && content.ceo_photo !== '/images/team/yasar-research.svg' ? content.ceo_photo : '/images/team/yasar-yousafzai.jpg',
     bio: content.ceo_bio || DEFAULT_CEO.bio,
     message: content.ceo_message || DEFAULT_CEO.message,
   };
@@ -52,7 +52,7 @@ export default function CeoSection({ content = {} }) {
           <div className="text-center md:text-left">
             {ceo.photo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img loading="lazy" decoding="async" src={ceo.photo} alt={ceo.name} className="w-44 h-44 md:w-52 md:h-52 rounded-2xl object-cover mx-auto md:mx-0 border-2 border-cyan shadow-md" />
+              <img loading="lazy" decoding="async" src={ceo.photo} alt="Prof. Dr. Yasar Mehmood Yousafzai, Founder & CEO" className="w-44 h-44 md:w-52 md:h-52 rounded-2xl object-cover mx-auto md:mx-0 border-2 border-cyan shadow-md" />
             ) : (
               <div className="w-44 h-44 md:w-52 md:h-52 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-5xl mx-auto md:mx-0 shadow-md">
                 {initials(ceo.name)}

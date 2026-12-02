@@ -111,7 +111,6 @@ export default function Footer() {
             <p>© {new Date().getFullYear()} {LEGAL_NAME}. <Link href="/resources#corporate-credentials" className="underline decoration-white/40 underline-offset-4 hover:text-white">SECP CUIN {SECP_CUIN}</Link>.</p>
             <p className="mt-2">RUO. Mugen-Plex™ — trademark application in progress.</p>
           </div>
-          <p className="shrink-0">Developed by <a href="https://share.google/AkFM4pQJHLmPGV1o4" target="_blank" rel="noopener noreferrer" className="underline decoration-white/40 underline-offset-4 hover:text-white">Ibadullah</a></p>
         </div>
       </div>
     </footer>

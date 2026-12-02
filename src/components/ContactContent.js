@@ -14,9 +14,12 @@ export default function ContactContent() {
     ? `https://www.google.com/maps?q=${encodeURIComponent(settings.address)}&output=embed`
     : null;
 
-  const publicDomainEmail = settings?.email?.toLowerCase().endsWith('@precisionlifesciences.com.pk')
-    ? settings.email
-    : null;
+  const configuredContact = (value) => {
+    const cleaned = typeof value === 'string' ? value.trim() : '';
+    return cleaned.replace(/\D/g, '').length >= 7 ? cleaned : null;
+  };
+  const phone = configuredContact(settings?.phone);
+  const whatsapp = configuredContact(settings?.whatsapp);
 
   return (
     <main id="main-content" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
@@ -39,32 +42,26 @@ export default function ContactContent() {
       <div className="grid md:grid-cols-2 gap-8">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
           <div className="bg-graybg rounded-xl p-6 space-y-5 mb-6">
-            <div>
-              <p className="font-semibold text-navy mb-1">Phone</p>
-              {settings?.phone ? <a href={`tel:${settings.phone}`} className="text-gray-600 hover:text-cyan">{settings.phone}</a> : <span className="text-gray-500">{settings ? 'Please use the form' : '…'}</span>}
-            </div>
-            <div>
-              <p className="font-semibold text-navy mb-1">WhatsApp</p>
-              {settings?.whatsapp ? (
-                <a href={`https://wa.me/${settings.whatsapp}`} className="text-cyandark font-medium" target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a>
-              ) : <span className="text-gray-500">{settings ? 'Not available' : '…'}</span>}
-            </div>
+            {phone && (
+              <div>
+                <p className="font-semibold text-navy mb-1">Phone</p>
+                <a href={`tel:${phone}`} className="text-gray-600 hover:text-cyan">{phone}</a>
+              </div>
+            )}
+            {whatsapp && (
+              <div>
+                <p className="font-semibold text-navy mb-1">WhatsApp</p>
+                <a href={`https://wa.me/${whatsapp}`} className="text-cyandark font-medium" target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a>
+              </div>
+            )}
             <div>
               <p className="font-semibold text-navy mb-1">Email enquiries</p>
-              {publicDomainEmail ? (
-                <a href={`mailto:${publicDomainEmail}`} className="break-all text-gray-600 hover:text-cyandark">{publicDomainEmail}</a>
-              ) : (
-                <a href="#enquiry-form" className="font-medium text-cyandark hover:text-navy">Use the enquiry form →</a>
-              )}
+              <a href="mailto:precisionlifesciences@zoho.com" className="break-all text-gray-600 hover:text-cyandark">precisionlifesciences@zoho.com</a>
+              <p><a href="#enquiry-form" className="font-medium text-cyandark hover:text-navy">Use the enquiry form →</a></p>
             </div>
             <div>
               <p className="font-semibold text-navy mb-1">Address</p>
-              <p className="text-gray-600">{settings?.address || (settings ? 'Peshawar, Khyber Pakhtunkhwa, Pakistan' : '…')}</p>
-              {settings?.maps_link && (
-                <a href={settings.maps_link} target="_blank" rel="noopener noreferrer" className="text-cyandark text-sm font-medium inline-block mt-1">
-                  Open in Google Maps →
-                </a>
-              )}
+              <p className="text-gray-600">Peshawar, Khyber Pakhtunkhwa, Pakistan</p>
             </div>
           </div>
 
